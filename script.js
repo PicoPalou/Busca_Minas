@@ -3,6 +3,11 @@ let matriu = [];
 let comprobados = [];
 let mines = 15;
 let jugado = false
+let banderas = mines
+
+const contador_banderas = document.getElementById("banderas");
+
+contador_banderas.innerText = "Banderas: " + banderas;
 
 // Arrancada inicial
 inicialitzarMatriu();
@@ -27,6 +32,16 @@ function colocarMines(x, y){
     let coordenada_y = 0
     let contador = 0
 
+    console.log('has pulsado', x, y)
+
+    for(let i = -1; i <= 1; i++) {
+        for (let j = -1; j <= 1; j++) {
+            if(matriu[x+i]?.[y+j] === 0){
+                comprobados[x+i][y+j] = 1
+            }
+        }
+    }
+
     for (let i = 0; contador < mines; i++) {
         coordenada_x = Math.trunc(Math.random() * mida);
         coordenada_y = Math.trunc(Math.random() * mida);
@@ -34,12 +49,21 @@ function colocarMines(x, y){
 
         if(matriu[coordenada_x][coordenada_y] === 0) {
             if(coordenada_x !== x && coordenada_y !== y) {
-                matriu[coordenada_x][coordenada_y] = "*";
-                contador++
+                if(comprobados[coordenada_x][coordenada_y] === 0) {
+                    matriu[coordenada_x][coordenada_y] = "*";
+                    contador++
+                }
             }
 
         }
-        // console.log(coordenada_x, coordenada_y, i);
+    }
+
+    for(let i = -1; i <= 1; i++) {
+        for (let j = -1; j <= 1; j++) {
+            if(matriu[x+i]?.[y+j] === 0){
+                comprobados[x+i][y+j] = 0
+            }
+        }
     }
 
 }
@@ -190,16 +214,21 @@ function renderitzar() {
                 event.preventDefault();
                 if(matriu[i][j] === "*"){
                     matriu[i][j] = "*f";
+                    banderas--
                 }
                 else if(matriu[i][j] === "*f"){
                     matriu[i][j] = "*";
+                    banderas++
                 }
                 else if(matriu[i][j] === "f"){
                     matriu[i][j] = 0;
+                    banderas++
                 }
                 else if(matriu[i][j] === 0 && comprobados[i][j] === 0) {
                     matriu[i][j] = "f"
+                    banderas--
                 }
+                contador_banderas.innerHTML = "Banderas: " + banderas;
                 renderitzar()
             })
 
