@@ -32,6 +32,16 @@ body {
 
 /* Color quan la cel·la està "pintada" */
 .cell.active {
-    background-color: #00ff00; /* Verd fluorescent */
+    background-color: #000000; /* Verd fluorescent */
+    box-shadow: inset 0 0 10px #000;
+}
+
+.cell.active2 {
+    background-color: #ff0000; /* Verd fluorescent */
+    box-shadow: inset 0 0 10px #000;
+}
+
+.cell.active3 {
+    background-color: #0000ff; /* Verd fluorescent */
     box-shadow: inset 0 0 10px #000;
 }
