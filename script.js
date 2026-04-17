@@ -223,7 +223,9 @@ function renderitzar() {
 
                 if (matriu[i][j] === "*") {
                     alert("has perdido")
-                    activados = 0
+                    setTimeout(function () {
+                        Reiniciar()
+                    }, 1000)
 
                     // Reiniciar()
                 }
