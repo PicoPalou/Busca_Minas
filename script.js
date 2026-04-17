@@ -1,9 +1,10 @@
 const mida = 10;
 let matriu = [];
 let comprobados = [];
-let mines = 15;
+let mines = 5;
 let jugado = false
 let banderas = mines
+let activados = 0
 
 const contador_banderas = document.getElementById("banderas");
 
@@ -71,6 +72,8 @@ function colocarMines(x, y){
 function calcularNumeros(x, y){
     let bombasCerca = 0
     comprobados[x][y] = 1
+    activados++
+    console.log("calculado", x, y, activados)
 
     for(let i = -1; i <= 1; i++) {
         if(i !== 0) {
@@ -116,6 +119,11 @@ function calcularCeros(x, y){
         if(i !== 0) {
             if (comprobados[x][y + i] === 0) {
                 // console.log("mirando", x, y+i)
+
+                if(matriu[x][y + i] === "f" && comprobados[x][y + i] === 0){
+                    banderas++
+                }
+
                 numerin = calcularNumeros(x, y+i);
                 if(numerin === 0){
                     calcularCeros(x, y+i)
@@ -125,6 +133,11 @@ function calcularCeros(x, y){
             }
             if (comprobados[x + i]?.[y] === 0) {
                 // console.log("mirando", x+i, y)
+
+                if(matriu[x + i][y] === "f" && comprobados[x + i][y] === 0){
+                    banderas++
+                }
+
                 numerin = calcularNumeros(x+i, y);
                 if(numerin === 0){
                     calcularCeros(x+i, y)
@@ -134,6 +147,11 @@ function calcularCeros(x, y){
             }
             if (comprobados[x + i]?.[y + i] === 0) {
                 // console.log("mirando", x+i, y+i)
+
+                if(matriu[x + i][y + i] === "f" && comprobados[x + i][y + 1] === 0){
+                    banderas++
+                }
+
                 numerin = calcularNumeros(x+i, y+i);
                 if(numerin === 0){
                     calcularCeros(x+i, y+i)
@@ -143,6 +161,11 @@ function calcularCeros(x, y){
             }
             if (comprobados[x + i]?.[y - i] === 0) {
                 // console.log("mirando", x+i, y-i)
+
+                if(matriu[x + i][y - i] === "f" && comprobados[x + i][y - i] === 0){
+                    banderas++
+                }
+
                 numerin = calcularNumeros(x+i, y-i);
                 if(numerin === 0){
                     calcularCeros(x+i, y-i)
@@ -166,7 +189,7 @@ function renderitzar() {
 
             // Si a la matriu hi ha un 1, afegim la classe 'active' (color verd)
             if (matriu[i][j] === "*") {
-                div.classList.add('active');
+                div.classList.add('active4');
                 // console.log("aun hay minas")
             }
             else if (matriu[i][j] === "f") {
@@ -178,7 +201,7 @@ function renderitzar() {
             else if(matriu[i][j] === 0 && comprobados[i][j] === 1) {
                 div.classList.add('active3');
             }
-            else if(matriu[i][j] === 10) {
+            else if(matriu[i][j] === 0 && comprobados[i][j] === 0) {
                 div.classList.add('active4');
             }
 
@@ -188,14 +211,20 @@ function renderitzar() {
                 div.appendChild(p)
             }
 
+            contador_banderas.innerHTML = "Banderas: " + banderas;
+
+
             div.addEventListener('click', function () {
                 if(jugado === false){
                     jugado = true;
                     colocarMines(i, j);
+
                 }
 
                 if (matriu[i][j] === "*") {
                     alert("has perdido")
+                    activados = 0
+
                     // Reiniciar()
                 }
                 else if(matriu[i][j] !== "*f" && matriu[i][j] !== "f") {
@@ -236,9 +265,18 @@ function renderitzar() {
 
         }
     }
+
+    if(activados === (mida*mida - mines) && jugado){
+        alert("has ganado")
+        setTimeout(function () {
+            Reiniciar()
+        }, 1000);
+    }
+
 }
 
 function Reiniciar(){
+    activados = 0
     inicialitzarMatriu();
 
     // colocarMines();
@@ -246,9 +284,10 @@ function Reiniciar(){
     renderitzar();
 
     jugado = false
+    banderas = mines
+    contador_banderas.innerHTML = "Banderas: " + banderas;
 
     console.table(matriu)
 }
 
 Reiniciar();
-

@@ -26,22 +26,23 @@ body {
 .cell {
     width: 30px;
     height: 30px;
-    background-color: white; /* Color per defecte (fons) */
+    background-color: #ecf39e; /* Color per defecte (fons) */
     transition: background-color 0.3s;
 }
 
 /* Color quan la cel·la està "pintada" */
 .cell.active {
     background-color: #000000; /* Verd fluorescent */
-    box-shadow: inset 0 0 10px #000;
 }
 
 .cell.active2 {
     background-color: #ff0000; /* Verd fluorescent */
-    box-shadow: inset 0 0 10px #000;
 }
 
 .cell.active3 {
-    background-color: #0000ff; /* Verd fluorescent */
-    box-shadow: inset 0 0 10px #000;
+    background-color: #ecf39e; /* Verd fluorescent */
+}
+
+.cell.active4 {
+    background-color: #90a955; /* Verd fluorescent */
 }
